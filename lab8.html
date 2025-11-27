@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Tools</title>
+  <link rel="stylesheet" href="lab8.css">
+</head>
+
+<body>
+
+  <h1>JSON and Data Manipulation</h1>
+
+  <h2>JSON → Object</h2>
+  <textarea id="jsonInput" placeholder="Enter JSON here"></textarea>
+  <button onclick="convertJsonToObject()">Convert</button>
+  <pre id="objectOutput"></pre>
+
+  <h2>JSON Date → JS Date</h2>
+  <input id="dateInput" placeholder='{"date":"2023-10-01"}'>
+  <button onclick="convertJsonToDate()">Convert</button>
+  <p id="dateOutput"></p>
+
+  <h2>JSON → CSV</h2>
+  <textarea id="jsonCsvInput" placeholder="Enter JSON here"></textarea>
+  <button onclick="convertJsonToCsv()">To CSV</button>
+  <pre id="csvOutput"></pre>
+
+  <h2>CSV → JSON</h2>
+  <textarea id="csvToJsonInput" placeholder="Enter CSV here"></textarea>
+  <button onclick="convertCsvToJson()">To JSON</button>
+  <pre id="jsonOutput"></pre>
+
+  <h2>String → Hash</h2>
+  <input id="hashInput" placeholder="Enter text">
+  <button onclick="createHash()">Generate</button>
+  <p id="hashOutput"></p>
+
+  <script src="lab8.js"></script>
+</body>
+</html>

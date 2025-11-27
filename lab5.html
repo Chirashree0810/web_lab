@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: lightgrey;
+    margin: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: black;
+  }
+
+  table {
+    width: 60%;
+    margin: auto;
+    background: white;
+    border-collapse: collapse;
+  }
+
+  th {
+    background: green;
+    color: white;
+    padding: 10px;
+  }
+
+  td {
+    padding: 15px;
+  }
+
+  input, select, textarea {
+    width: 85%;
+    padding: 8px;
+    border: 1px solid grey;
+    font-size: 15px;
+  }
+
+  .small-input {
+    width: auto;
+  }
+
+  .btn {
+    background: green;
+    color: white;
+    padding: 8px 16px; 
+    margin: 5px;
+    width: 45%;
+  }
+
+  .btn:hover {
+    background: darkgreen;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Registration Form</h1>
+
+<form>
+  <table>
+
+    <tr>
+      <th colspan="2">Personal Information</th>
+    </tr>
+
+    <tr>
+      <td>First Name</td>
+      <td><input type="text" placeholder="Enter first name"></td>
+    </tr>
+
+    <tr>
+      <td>Last Name</td>
+      <td><input type="text" placeholder="Enter last name"></td>
+    </tr>
+
+    <tr>
+      <td>Email</td>
+      <td><input type="email" placeholder="Enter email"></td>
+    </tr>
+
+    <tr>
+      <td>Password</td>
+      <td><input type="password" placeholder="Enter password"></td>
+    </tr>
+
+    <tr>
+      <td>Gender</td>
+      <td>
+        <input type="radio" name="gender" class="small-input"> Male
+        <input type="radio" name="gender" class="small-input"> Female
+      </td>
+    </tr>
+
+    <tr>
+      <td>Country</td>
+      <td>
+        <select>
+          <option>India</option>
+          <option>UK</option>
+          <option>USA</option>
+          <option>Canada</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td>Hobbies</td>
+      <td>
+        <input type="checkbox" class="small-input"> Reading
+        <input type="checkbox" class="small-input"> Travelling
+        <input type="checkbox" class="small-input"> Sports
+      </td>
+    </tr>
+
+    <tr>
+      <td>Address</td>
+      <td><textarea placeholder="Enter address"></textarea></td>
+    </tr>
+
+    <tr>
+      <td colspan="2" style="text-align:center;">
+        <input type="submit" value="Register" class="btn">
+        <input type="reset" value="Reset" class="btn">
+      </td>
+    </tr>
+
+  </table>
+</form>
+
+</body>
+</html>

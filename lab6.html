@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery Tasks</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .box { width: 100px; height: 100px; background: lightgrey; margin-top: 10px; }
+  </style>
+</head>
+
+<body>
+
+  <h3>Append Content</h3>
+  
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <button id="appendBtn">Append</button>
+
+  <h3>Animate Element</h3>
+  <div class="box" id="animateBox"></div>
+  <button id="animateBtn">Animate</button>
+
+  <script>
+    $(function() {
+
+      // Append text + new list item
+      let count = $("#list li").length;
+      $("#appendBtn").click(function() {
+        count++;
+        $("#list").append("<li>Item " + count + "</li>");
+      });
+
+      // Animate box
+      $("#animateBtn").click(function() {
+        $("#animateBox")
+          .css({ width: "90px", height: "100px", background: "lightgrey" })
+          .animate({ width: "140px", height: "150px" }, 500)
+          .css("background", "lightblue");
+      });
+
+    });
+  </script>
+
+</body>
+</html>

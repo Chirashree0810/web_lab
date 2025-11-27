@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX and JSON Examples</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    button { margin: 8px 0; padding: 8px 12px; }
+    .content, .jsonContent {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <h2>Ajax without jQuery</h2>
+  <button onclick="loadContent()">Load Text Content (No jQuery)</button>
+  <div id="content" class="content">Content from the file will load here.</div>
+
+  <h2>Ajax with jQuery</h2>
+  <button id="loadBtn">Load Text Content (jQuery)</button>
+  <div id="jqueryContent" class="content">Content from the file will load here.</div>
+
+  <h2>getJSON() Method</h2>
+  <button id="loadJsonBtn">Load JSON Data (jQuery)</button>
+  <div id="jsonContent" class="jsonContent">JSON data will load here.</div>
+
+  <h2>parseJSON() Method</h2>
+  <button id="parseJsonBtn">Parse JSON</button>
+  <div id="parseContent" class="jsonContent">Parsed JSON data will appear here.</div>
+
+
+<script>
+
+  // --- AJAX without jQuery ---
+  function loadContent() {
+    let request = new XMLHttpRequest();
+    request.open("GET", "sample.txt", true);
+
+    request.onload = function () {
+      document.getElementById("content").innerText = request.responseText;
+    };
+
+    request.send();
+  }
+
+  // --- jQuery .get() ---
+  $("#loadBtn").click(function () {
+    $.get("sample.txt", function (data) {
+      $("#jqueryContent").text(data);
+    });
+  });
+
+  // --- jQuery getJSON() ---
+  $("#loadJsonBtn").click(function () {
+    $.getJSON("data.json", function (info) {
+      $("#jsonContent").html(
+        "Name: " + info.name + "<br>" +
+        "Age: " + info.age + "<br>" +
+        "Country: " + info.country
+      );
+    });
+  });
+
+  // --- JSON.parse() ---
+  $("#parseJsonBtn").click(function () {
+    let jsonText = '{"name":"Alice","age":25,"country":"USA"}';
+    let person = JSON.parse(jsonText);
+    $("#parseContent").html(
+      "Name: " + person.name + "<br>" +
+      "Age: " + person.age + "<br>" +
+      "Country: " + person.country
+    );
+  });
+
+</script>

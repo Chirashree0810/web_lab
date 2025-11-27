@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Calculator</title>
+
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    background: lightgrey;
+    margin-top: 80px;
+  }
+
+  .box {
+    background: white;
+    width: 300px;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid grey;
+  }
+
+  input {
+    width: 90%;
+    padding: 8px;
+    margin: 10px 0;
+  }
+
+  button {
+    width: 45%;
+    padding: 8px;
+    margin: 5px;
+    background: blue;
+    color: white;
+    border: none;
+  }
+  button:hover {
+    background: darkblue;
+  }
+
+  #result {
+    margin-top: 15px;
+    font-size: 18px;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="box">
+  <h2>Simple Calculator</h2>
+
+  <input id="num1" type="number" placeholder="Enter 1st number">
+  <input id="num2" type="number" placeholder="Enter 2nd number">
+
+  <button onclick="calc('add')">Sum</button>
+  <button onclick="calc('sub')">Difference</button>
+  <button onclick="calc('mul')">Product</button>
+  <button onclick="calc('div')">Quotient</button>
+  <button onclick="calc('mod')">Remainder</button>
+  <button onclick="calc('pow')">Power</button>
+  <button onclick="calc('sq')">Square</button>
+  <button onclick="calc('root')">Square Root</button>
+
+  <div id="result">Result: </div>
+</div>
+
+<script>
+  function calc(op) {
+    let a = parseFloat(document.getElementById("num1").value);
+    let b = parseFloat(document.getElementById("num2").value);
+    let r;
+
+    if (op == "add") r = a + b;
+    else if (op == "sub") r = a - b;
+    else if (op == "mul") r = a * b;
+    else if (op == "div") r = b != 0 ? a / b : "Cannot divide";
+    else if (op == "mod") r = a % b;
+    else if (op == "pow") r = a ** b;
+    else if (op == "sq") r = a * a;
+    else if (op == "root") r = Math.sqrt(a);
+
+    document.getElementById("result").innerText = "Result: " + r;
+  }
+</script>
+
+</body>
+</html>
